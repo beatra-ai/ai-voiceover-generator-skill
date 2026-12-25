@@ -171,7 +171,7 @@ Before calling `beatra.voices.clone`, obtain **explicit confirmation from the us
 
 Call `beatra.models.list` with `{"capability": "voice_clone"}`. Each card describes a clone model currently offered; its `pricing`, `constraints` and `constraints.limitations` are authoritative. Answer questions about price, samples or limits from the card, never from memory.
 
-Omit `model` (`auto`) by default; the live clone price is then the price on the card that `auto.default_for_omitted_request` names. Select a specific card only when the job needs multi-speaker dialogue, speech-to-speech conversion or expressive delivery and that card states it and lists the job's language; if no card does, tell the user before cloning. Describe the choice by what it does for the job. On the production card, describe the clone the same way and show the live clone price; add no model ID, provider name, balance figure or free-preview offer.
+Omit `model` (`auto`) by default; the live clone price is then the price on the card that `auto.default_for_omitted_request` names. Select a specific card only when the job needs multi-speaker dialogue, speech-to-speech conversion or expressive delivery and that card states it and lists the job's language; if no card does, tell the user before cloning. Describe the choice by what it does for the job. On the production card, describe the clone the same way and show the live clone price; omit internal model IDs, provider names, balance figures, and unsolicited free-preview offers from the default card. If the user asks about the model, the provider, their balance, or a free preview, answer directly from the live card or read-only wallet tools.
 
 ### Step D — Free Preview Before Purchase
 
@@ -206,7 +206,7 @@ When a clone result or a listed voice has `status="pending_activation"`:
 ### Sound Effects & Seamless Ambience (`beatra.audio.generate_sfx`)
 
 - `{"capability": "sound_effects"}`
-- Generates foley, stingers, UI/transition sounds, or environmental ambience from descriptive `prompt` (`1–2,000` chars) for **`duration_seconds` 0.5 – 30.0 s**.
+- Generates foley, stingers, UI/transition sounds, or environmental ambience from descriptive `prompt` (`1–450` chars) for **`duration_seconds` 0.5 – 30.0 s**.
 - Set **`loop=true`** for seamless looping beds (café ambience, rain, room tone, office hum) suitable for background mixing or repeating cleanly via `beatra.audio.process`. Adjust `prompt_influence` (`0.0–1.0`, default `0.3`) and `format` (`mp3`/`wav`/`opus`/`pcm`).
 
 ### Audio Finishing & Processing (`beatra.audio.process`)
