@@ -14,7 +14,7 @@ Pick or reuse a voice, turn scripts into narration ready for editing, plan order
 | **What it does** | Choose or reuse a voice, turn scripts into ready-to-edit narration, plan ordered long-form or multilingual audio, and create a reusable custom voice. |
 | **Models** | MiniMax Voice Clone, ElevenLabs Voice Clone, MiniMax Speech 2.8 HD, MiniMax Speech 2.8 Turbo, Doubao Seed TTS 3.0, Doubao Seed TTS 2.0, ElevenLabs v4 Turbo, ElevenLabs v4 |
 | **Requirements** | Python 3.10+ and an agent that loads `SKILL.md` |
-| **Cost** | Free to install. Each render uses credits on your Beatra account, and paid steps run only when you ask for that exact render or approve its card. |
+| **Cost** | Free to install. New Beatra accounts include 600 starter credits (no card required, non-expiring). One-time purchases with no auto-renewal: Starter $9.90 (17,000 credits, 30 days) or non-expiring top-up packs from $5 (7,500 credits). Paid steps run only when you ask for that render or approve its price card. |
 | **Works with** | Claude Code, Cursor, Codex, Windsurf, Cline, OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="A narration studio cover with a microphone and three colored waveforms, one for each voice in the sample. AI-generated with Beatra."></p>
@@ -30,6 +30,12 @@ This repository is published automatically from [beatra-ai/beatra-skills](https:
 Also known as `ai-voiceover-generator` (installed under the Beatra slug `voiceover-narration-studio`).
 
 ## Install
+
+Connect Beatra's remote MCP server directly (browser sign-in with standard MCP OAuth, or [device authorization](https://docs.beatra.ai/en/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=ai-voiceover-generator-skill) on SSH/containers):
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 With the [`skills`](https://skills.sh) CLI:
 
@@ -99,7 +105,7 @@ Tested in clean-room CI: Antigravity CLI (2026-11-09).
 Ask your agent:
 
 ```text
-Read these three short scripts in three different preset voices: a calm product explainer for the Tidewell desk lamp, an upbeat short-video ad for Crunchlane chips, and one documentary line. Deliver the three reads in that order.
+Cast a warm documentary voice, validate and narrate every chapter file in ./chapters/ with aligned .srt subtitles, and quote paid -14 LUFS loudness normalization if needed.
 ```
 
 Prompt:
@@ -151,6 +157,13 @@ As of 2026-12-09. Live list: https://docs.beatra.ai/en/docs/models
 | Last updated | Updated with every release (v0.3.3) | 2026-10-15 ([source](https://github.com/scenario-labs/skills/commit/49dd26e47371163ae0020c7f5627d0993626bfc2)) | 2026-10-01 ([source](https://github.com/vargHQ/skills/commit/862c0297ba2063b10eeb5d4d1058b0f90dc9f92d)) |
 
 Facts checked on 2026-10-16. Corrections: open an issue in [beatra-ai/beatra-skills](https://github.com/beatra-ai/beatra-skills/issues).
+
+## Multi-chapter narration, aligned subtitles, and /v1 API automation
+
+- **Ordered multi-chapter & multilingual runs**: Run zero-credit preflight checks for character count, duration, and live credit quotes, then synthesize chapter files or per-language scripts in sequence with cross-segment context continuity.
+- **Aligned `SRT` / `VTT` subtitles at no extra credit charge**: Every speech synthesis output includes aligned `JSON`, `SRT`, and `VTT` subtitle files with zero extra subtitle charge.
+- **Optional `-14 LUFS` loudness normalization (paid)**: Broadcast loudness calibration (`-14 LUFS`, `-1 dBTP`) is available as a separate, explicitly confirmed paid finishing pass.
+- **Automate with the `/v1` REST API**: Once you lock in your voices and pacing in your coding agent, reuse the same `voice_id` and credit balance in automated pipelines via the [Beatra `/v1` REST API](https://docs.beatra.ai/en/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=ai-voiceover-generator-skill).
 
 ## What you get
 

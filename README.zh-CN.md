@@ -14,7 +14,7 @@
 | **能做什么** | 从同一个入口选声音、把文稿做成可剪辑配音、安排长篇或多语言音频，并创建可复用的品牌音色。 |
 | **底层模型** | MiniMax Voice Clone、ElevenLabs Voice Clone、MiniMax Speech 2.8 HD、MiniMax Speech 2.8 Turbo、Doubao Seed TTS 3.0、Doubao Seed TTS 2.0、ElevenLabs v4 Turbo、ElevenLabs v4 |
 | **运行要求** | Python 3.10+，以及能加载 `SKILL.md` 的 Agent |
-| **费用** | 安装免费。每次生成消耗 Beatra 账号积分，只有你明确要求这次生成或批准确认卡后才会付费。 |
+| **费用** | 安装免费。Beatra 新账号赠送 600 初始积分（不过期）。支持单次购买、不自动续费（国际站 Starter $9.90 含 17,000 积分/30 天，加量包 $5 起永不过期；中国站 ¥29 起）。仅在你明确要求该次生成或批准确认卡后才扣费。 |
 | **支持的 Agent** | Claude Code、Cursor、Codex、Windsurf、Cline、OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="配音样片封面：一支麦克风和三条不同颜色的声波，分别对应样片里的三种声音。由 Beatra AI 生成。"></p>
@@ -30,6 +30,12 @@
 该 Skill 也常被称为 `ai-voiceover-generator`（安装名为 `voiceover-narration-studio`）。
 
 ## 安装
+
+直接连接 Beatra 远程 MCP 服务（支持标准 MCP OAuth 浏览器登录授权，SSH/容器环境可用[设备码连接](https://docs.beatra.cn/zh/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=ai-voiceover-generator-skill)）：
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 使用 [`skills`](https://skills.sh) CLI：
 
@@ -149,6 +155,13 @@ High in the northern mountains, the first snow falls without a sound. A red fox 
 | 最近更新 | 随每次发布更新（v0.3.3） | 2026-10-15（[出处](https://github.com/scenario-labs/skills/commit/49dd26e47371163ae0020c7f5627d0993626bfc2)） | 2026-10-01（[出处](https://github.com/vargHQ/skills/commit/862c0297ba2063b10eeb5d4d1058b0f90dc9f92d)） |
 
 事实核对于 2026-10-16。有误请到 [beatra-ai/beatra-skills](https://github.com/beatra-ai/beatra-skills/issues) 提 issue。
+
+## 多章节连续配音、对齐字幕与 /v1 API 自动化
+
+- **多章节与多语种批处理**：先用零积分预检校对字数、预计时长与实时积分报价，再按章节或语种顺序连续生成并保持上下文语气衔接。
+- **对齐字幕零额外积分**：语音合成默认附带词句级时间轴对齐的 `JSON`、`SRT` 与 `VTT` 字幕文件，不额外扣费。
+- **可选 `-14 LUFS` 响度标准化（付费）**：需要对齐播客或视频平台响度标准时，可单独确认执行付费 `-14 LUFS` 音频后处理。
+- **转 `/v1` REST API 自动化**：在 Agent 中定好音色与参数后，可直接通过 [Beatra `/v1` REST API](https://docs.beatra.cn/zh/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=ai-voiceover-generator-skill) 接入自有脚本或内容流水线批量调用。
 
 ## 你能得到什么
 

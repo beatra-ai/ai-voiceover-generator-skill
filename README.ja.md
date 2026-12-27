@@ -14,7 +14,7 @@
 | **できること** | 用途に合う声を選び、原稿から編集に使えるナレーションを作成。長編や多言語の読み上げ、カスタム音声の作成と再利用も一つの入口で進めます。 |
 | **モデル** | MiniMax Voice Clone、ElevenLabs Voice Clone、MiniMax Speech 2.8 HD、MiniMax Speech 2.8 Turbo、Doubao Seed TTS 3.0、Doubao Seed TTS 2.0、ElevenLabs v4 Turbo、ElevenLabs v4 |
 | **動作要件** | Python 3.10 以上と、`SKILL.md` を読み込めるエージェント |
-| **費用** | インストールは無料。生成のたびに Beatra アカウントのクレジットを消費しますが、課金されるのは、その生成を明示的に依頼したとき、または確認カードを承認したときだけです。 |
+| **費用** | インストールは無料。新規 Beatra アカウントには有効期限なしの初期クレジット 600 が付与されます（カード登録不要）。自動更新なしの買い切り制：Starter $9.90（17,000 クレジット・30 日間）または有効期限なしの追加パック $5（7,500 クレジット）から。課金は、その生成を明示的に依頼したとき、または価格カードを承認したときのみ実行されます。 |
 | **対応エージェント** | Claude Code、Cursor、Codex、Windsurf、Cline、OpenClaw |
 
 <p align="center"><img src="assets/cover.webp" width="800" alt="マイクと、サンプルの 3 つの声に対応する 3 色の波形を描いたナレーションスタジオのカバー。Beatra AI で生成。"></p>
@@ -30,6 +30,12 @@
 このスキルは `ai-voiceover-generator` としても知られています（インストール名：`voiceover-narration-studio`）。
 
 ## インストール
+
+Beatra のリモート MCP サーバーに直接接続する場合（標準 MCP OAuth によるブラウザサインイン、または SSH／コンテナ向けの[デバイス認証](https://docs.beatra.ai/ja/docs/agent-connect?utm_source=github&utm_medium=flagship&utm_campaign=ai-voiceover-generator-skill)）：
+
+```bash
+claude mcp add --transport http beatra https://mcp.beatra.ai/mcp/voice
+```
 
 [`skills`](https://skills.sh) CLI を使う場合：
 
@@ -97,7 +103,7 @@ https://github.com/beatra-ai/ai-voiceover-generator-skill から voiceover-narra
 エージェントへの依頼例：
 
 ```text
-この 3 本の短い原稿を、それぞれ別のプリセットボイスで読んで：Tidewell デスクランプの落ち着いた製品説明、Crunchlane チップスの明るいショート動画広告、ドキュメンタリーの一文。この順番で 3 本納品して。
+落ち着いたドキュメンタリー向きの声を選び、./chapters/ 内の全チャプター原稿を事前検証してタイムスタンプ付き .srt 字幕とともに順番に読み上げ、必要なら有料の -14 LUFS ラウドネス正規化も見積もって。
 ```
 
 プロンプト：
@@ -126,6 +132,13 @@ High in the northern mountains, the first snow falls without a sound. A red fox 
 - **ボイスクローン** — 2 モデル（MiniMax Voice Clone、ElevenLabs Voice Clone）／サンプル 10〜300 秒、最大 20 MB／本人の同意確認が必要
 - **音声合成** — 6 モデル（MiniMax Speech 2.8 HD、MiniMax Speech 2.8 Turbo、Doubao Seed TTS 3.0、Doubao Seed TTS 2.0、ElevenLabs v4 Turbo、ElevenLabs v4）／FLAC、MP3、OPUS、PCM、WAV／101 言語／サンプルレート 8、16、22.05、24、32、44.1 kHz／1 リクエストあたり最大 10000 文字
   - 言語（ISO 639 コード）：zh, yue, en, es, fr, ru, de, pt, ar, it, ja, ko, id, vi, tr, nl, uk, th, pl, ro, el, cs, fi, hi, bg, da, he, ms, fa, sk, sv, hr, fil, hu, no, sl, ca, nn, ta, af, am, as, ast, az, be, bn, bs, ceb, ckb, cy, et, fuv, gl, gu, ha, hy, ig, is, jv, ka, kam, kea, kk, km, kn, ky, lb, lg, ln, lo, lt, luo, lv, mi, mk, ml, mn, mr, mt, my, ne, nso, ny, oc, ory, pa, ps, sd, sn, sq, sr, sw, te, tg, umb, ur, uz, wo, xh, yo, zu
+
+## 複数チャプター連続ナレーション・字幕・/v1 API 自動化
+
+- **複数チャプター／多言語バッチ生成**：クレジット消費なしの事前検証で文字数・推定尺・リアルタイム見積もりを確認してから、チャプター順や言語別に前後文脈を保って連続生成できます。
+- **タイムスタンプ付き字幕を追加料金なしで同梱**：音声合成には位置合わせ済みの `JSON`・`SRT`・`VTT` 字幕が追加クレジットなしで含まれます。
+- **任意の `-14 LUFS` ラウドネス正規化（有料）**：配信基準へのラウドネス調整が必要な場合は、別ステップの有料仕上げとして実行できます。
+- **`/v1` REST API でパイプライン化**：エージェントで声と設定を固めた後は、[Beatra `/v1` REST API](https://docs.beatra.ai/ja/docs/api-reference?utm_source=github&utm_medium=flagship&utm_campaign=ai-voiceover-generator-skill) から同じ `voice_id` とクレジット残高で自動化できます。
 
 ## 得られるもの
 
