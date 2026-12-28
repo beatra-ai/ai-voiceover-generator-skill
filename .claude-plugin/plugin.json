@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "voiceover-narration-studio",
   "displayName": "AI Voiceover Generator",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Choose or reuse a voice, turn scripts into ready-to-edit narration, plan ordered long-form or multilingual audio, and create a reusable custom voice.",
   "author": {
     "name": "Beatra AI",
@@ -14,18 +14,16 @@
   "keywords": [
     "AI voice studio",
     "AI voice generator",
-    "text to speech",
+    "text-to-speech",
     "AI voiceover generator",
     "AI narration",
     "voice cloning",
     "multilingual text to speech",
     "voice library",
     "script to voiceover",
-    "short video voiceover",
     "audiobook narration",
     "course narration",
-    "Cantonese text to speech",
-    "reusable brand voice"
+    "Cantonese text to speech"
   ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://docs.beatra.ai",
